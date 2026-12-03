@@ -14,6 +14,7 @@ import {
   Info,
   LifeBuoy,
   Mail,
+  GraduationCap,
 } from "lucide-react";
 import { ThemeToggle } from "./theme-toggle";
 import { SiteSearch } from "./site-search";
@@ -21,6 +22,7 @@ import { SiteSearch } from "./site-search";
 const NAV_LINKS = [
   { href: "/", label: "Home", icon: Home },
   { href: "/services", label: "Services", icon: Wrench },
+  { href: "https://classes.dmnsolutions.co.ke", label: "Classes", icon: GraduationCap },
   { href: "/portfolio", label: "Portfolio", icon: ImageIcon },
   { href: "/reviews", label: "Reviews", icon: Star },
   { href: "/about", label: "About", icon: Info },

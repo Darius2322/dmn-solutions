@@ -1,8 +1,8 @@
 import Link from "next/link";
-import * as Icons from "lucide-react";
 import type { Metadata } from "next";
 import { getActiveServices } from "@/lib/actions/services";
 import { ServiceVisual } from "@/components/ui/service-visual";
+import { ComputerClasses } from "@/components/services/computer-classes";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -16,10 +16,6 @@ const CATEGORY_LABELS: Record<string, string> = {
   isp: "Internet Services",
 };
 
-function toPascalCase(str: string) {
-  return str.replace(/(^\w|-\w)/g, (s) => s.replace("-", "").toUpperCase());
-}
-
 export default async function ServicesPage() {
   const services = await getActiveServices();
   const grouped = services.reduce<Record<string, typeof services>>((acc, s) => {
@@ -29,7 +25,7 @@ export default async function ServicesPage() {
 
   return (
     <main className="mx-auto max-w-6xl px-6 py-16">
-      <h1 className="text-2xl font-semibold text-foreground">Services</h1>
+      <h1 className="font-heading text-3xl font-semibold text-foreground">Services</h1>
       <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
         Browse by category. Availability of some services depends on your location.
       </p>
@@ -39,36 +35,27 @@ export default async function ServicesPage() {
           <h2 className="mb-5 text-sm font-medium uppercase tracking-wide text-muted-foreground">
             {CATEGORY_LABELS[category] ?? category}
           </h2>
-          <div className="grid gap-6 grid-cols-2 lg:grid-cols-3">
-            {items.map((service) => {
-              const Icon = (Icons as any)[toPascalCase(service.icon)] ?? Icons.Wrench;
-              return (
-                <Link
-                  key={service.id}
-                  href={`/services/${service.slug}`}
-                  className="group overflow-hidden rounded-lg border border-border bg-surface transition-colors hover:border-primary/40"
-                >
-                  <div className="relative aspect-[4/3] overflow-hidden bg-surface-muted">
-                    <ServiceVisual category={service.category} className="transition-transform duration-300 group-hover:scale-105" />
-</div>
-                  <div className="p-5">
-                    <Icon className="h-6 w-6 text-primary" aria-hidden />
-                    <h3 className="mt-3 text-sm font-medium text-foreground">{service.title}</h3>
-                    <p className="mt-1 text-xs text-muted-foreground">{service.description}</p>
-                    {service.price_label && (
-                      <p className="mt-3 text-xs font-medium text-secondary">{service.price_label}</p>
-                    )}
-                  </div>
-                </Link>
-              );
-            })}
+          <div className="grid grid-cols-2 gap-x-5 gap-y-8 lg:grid-cols-3">
+            {items.map((service) => (
+              <Link key={service.id} href={`/services/${service.slug}`} className="group block">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-surface-muted">
+                  <ServiceVisual
+                    category={service.category}
+                    slug={service.slug}
+                    className="transition-transform duration-300 group-hover:scale-105"
+                  />
+                </div>
+                <h3 className="mt-3 text-sm font-medium text-foreground group-hover:text-primary">{service.title}</h3>
+                <p className="mt-1 text-xs text-muted-foreground">{service.description}</p>
+                {service.price_label && <p className="mt-2 text-xs font-medium text-secondary">{service.price_label}</p>}
+              </Link>
+            ))}
           </div>
+          {category === "computer_training" && <ComputerClasses />}
         </div>
       ))}
 
-      {services.length === 0 && (
-        <p className="mt-12 text-sm text-muted-foreground">No services published yet.</p>
-      )}
+      {services.length === 0 && <p className="mt-12 text-sm text-muted-foreground">No services published yet.</p>}
     </main>
   );
 }

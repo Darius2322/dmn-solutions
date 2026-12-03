@@ -1,31 +1,51 @@
-import * as Icons from "lucide-react";
+"use client";
 
-const TONES: Record<string, { from: string; to: string; Icon: keyof typeof Icons }> = {
-  digital_technology: { from: "217 55% 30%", to: "217 60% 18%", Icon: "Code2" },
-  electrical: { from: "28 62% 42%", to: "24 60% 26%", Icon: "Zap" },
-  computer_training: { from: "205 65% 38%", to: "217 55% 22%", Icon: "GraduationCap" },
-  isp: { from: "217 55% 30%", to: "205 60% 24%", Icon: "Wifi" },
+import { useState } from "react";
+import { Code2, Zap, GraduationCap, Wifi, Wrench } from "lucide-react";
+
+const TONES: Record<string, { from: string; to: string; Icon: any }> = {
+  digital_technology: { from: "217 55% 30%", to: "217 60% 18%", Icon: Code2 },
+  electrical: { from: "28 62% 42%", to: "24 60% 26%", Icon: Zap },
+  computer_training: { from: "205 65% 38%", to: "217 55% 22%", Icon: GraduationCap },
+  isp: { from: "217 55% 30%", to: "205 60% 24%", Icon: Wifi },
 };
 
-// Flat, on-brand panel (colour + fine grid + one icon) used instead of stock photos.
-export function ServiceVisual({ category, className = "" }: { category: string; className?: string }) {
+// Looks for /images/services/<slug>.jpg first, then /images/services/<category>.jpg.
+// Drop your own photos in public/images/services/ using the service slug as the file name.
+export function ServiceVisual({
+  category,
+  slug,
+  className = "",
+}: {
+  category: string;
+  slug?: string;
+  className?: string;
+}) {
+  const sources = [slug ? `/images/services/${slug}.jpg` : "", `/images/services/${category}.jpg`].filter(Boolean);
+  const [idx, setIdx] = useState(0);
+
+  if (idx < sources.length) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={sources[idx]}
+        alt=""
+        loading="lazy"
+        onError={() => setIdx(idx + 1)}
+        className={`h-full w-full object-cover ${className}`}
+      />
+    );
+  }
+
   const tone = TONES[category] ?? TONES.digital_technology;
-  const Icon = (Icons as any)[tone.Icon] ?? Icons.Wrench;
+  const Icon = tone.Icon ?? Wrench;
   return (
     <div
       aria-hidden
-      className={`relative flex h-full w-full items-center justify-center overflow-hidden ${className}`}
+      className={`flex h-full w-full items-center justify-center ${className}`}
       style={{ background: `linear-gradient(135deg, hsl(${tone.from}), hsl(${tone.to}))` }}
     >
-      <div
-        className="absolute inset-0 opacity-[0.12]"
-        style={{
-          backgroundImage:
-            "linear-gradient(white 1px, transparent 1px), linear-gradient(90deg, white 1px, transparent 1px)",
-          backgroundSize: "28px 28px",
-        }}
-      />
-      <Icon className="relative h-12 w-12 text-white/90 sm:h-14 sm:w-14" strokeWidth={1.5} />
+      <Icon className="h-12 w-12 text-white/90" strokeWidth={1.5} />
     </div>
   );
 }
