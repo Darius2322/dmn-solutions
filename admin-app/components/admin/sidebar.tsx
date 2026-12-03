@@ -24,6 +24,8 @@ import {
   Menu,
   X,
   LogOut,
+  GraduationCap,
+  ExternalLink,
 } from "lucide-react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { ThemeToggle } from "./theme-toggle";
@@ -46,6 +48,9 @@ const NAV_GROUPS: { label: string | null; items: { href: string; label: string; 
     label: "Website",
     items: [
       { href: "/services", label: "Services", icon: Wrench },
+      { href: "/classes", label: "Classes", icon: GraduationCap },
+      { href: "https://classes.dmnsolutions.co.ke", label: "Classes site", icon: ExternalLink },
+      { href: "https://dmn-solutions-git-staging-darius2322s-projects.vercel.app", label: "Staging site", icon: ExternalLink },
       { href: "/portfolio", label: "Portfolio", icon: FolderKanban },
       { href: "/partners", label: "Partners", icon: Handshake },
       { href: "/faqs", label: "FAQs", icon: HelpCircle },
