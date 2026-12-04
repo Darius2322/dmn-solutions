@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
   LayoutDashboard,
+  Power,
   ClipboardList,
   Inbox,
   Wrench,
@@ -86,6 +87,7 @@ const NAV_GROUPS: { label: string | null; items: { href: string; label: string; 
       { href: "/classes/reviews", label: "Class reviews", icon: Star },
       { href: "/classes/catalogue", label: "Classes & packages", icon: GraduationCap },
       { href: "https://classes.dmnsolutions.co.ke", label: "Classes site", icon: ExternalLink },
+      { href: "/sections", label: "Site on/off", icon: Power },
     ],
   },
   {
