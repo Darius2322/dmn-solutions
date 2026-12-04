@@ -4,6 +4,8 @@ import { ClassesGrid } from "./classes-grid";
 export async function ComputerClasses() {
   const supabase = createSupabaseServerClient() as any;
   const { data } = await supabase.from("class_items").select("*").eq("active", true).order("sort");
+  const { data: st } = await supabase.from("site_settings").select("enabled").eq("key", "classes").maybeSingle();
+  if (st && st.enabled === false) return null;
   const items = data ?? [];
   if (items.length === 0) return null;
 

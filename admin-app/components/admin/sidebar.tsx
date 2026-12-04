@@ -5,6 +5,8 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
   LayoutDashboard,
+  Power,
+  ClipboardList,
   Inbox,
   Wrench,
   FolderKanban,
@@ -31,12 +33,23 @@ import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { ThemeToggle } from "./theme-toggle";
 import { GlobalSearch } from "./global-search";
 import { NotificationBell } from "./notification-bell";
-import { getUnreadCountsByType } from "@/lib/actions/admin/notifications";
+import { getBadgeCounts, markTypeRead } from "@/lib/actions/admin/classes";
 
 const BADGE_TYPE_BY_HREF: Record<string, string> = {
   "/requests": "service_request",
   "/messages": "contact_message",
   "/support": "support_submission",
+  "/referrals": "referral",
+  "/reviews": "review",
+  "/classes/bookings": "class_booking",
+  "/classes/reviews": "class_review",
+};
+
+const MARK_READ_BY_HREF: Record<string, string> = {
+  "/referrals": "referral",
+  "/reviews": "review",
+  "/classes/bookings": "class_booking",
+  "/classes/reviews": "class_review",
 };
 
 const NAV_GROUPS: { label: string | null; items: { href: string; label: string; icon: any }[] }[] = [
@@ -48,8 +61,6 @@ const NAV_GROUPS: { label: string | null; items: { href: string; label: string; 
     label: "Website",
     items: [
       { href: "/services", label: "Services", icon: Wrench },
-      { href: "/classes", label: "Classes", icon: GraduationCap },
-      { href: "https://classes.dmnsolutions.co.ke", label: "Classes site", icon: ExternalLink },
       { href: "https://dmn-solutions-git-staging-darius2322s-projects.vercel.app", label: "Staging site", icon: ExternalLink },
       { href: "/portfolio", label: "Portfolio", icon: FolderKanban },
       { href: "/partners", label: "Partners", icon: Handshake },
@@ -67,6 +78,16 @@ const NAV_GROUPS: { label: string | null; items: { href: string; label: string; 
       { href: "/messages", label: "Messages", icon: MessageSquare },
       { href: "/referrals", label: "Referrals", icon: Share2 },
       { href: "/support", label: "Support", icon: HandHeart },
+    ],
+  },
+  {
+    label: "Classes",
+    items: [
+      { href: "/classes/bookings", label: "Class requests", icon: ClipboardList },
+      { href: "/classes/reviews", label: "Class reviews", icon: Star },
+      { href: "/classes/catalogue", label: "Classes & packages", icon: GraduationCap },
+      { href: "https://classes.dmnsolutions.co.ke", label: "Classes site", icon: ExternalLink },
+      { href: "/sections", label: "Site on/off", icon: Power },
     ],
   },
   {
@@ -91,13 +112,20 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
 
   useEffect(() => {
     async function refresh() {
-      const counts = await getUnreadCountsByType();
+      const counts = await getBadgeCounts();
       setBadgeCounts(counts);
     }
     refresh();
     const interval = setInterval(refresh, 10000);
     return () => clearInterval(interval);
   }, []);
+
+  useEffect(() => {
+    const t = MARK_READ_BY_HREF[pathname];
+    if (!t) return;
+    const id = setTimeout(() => { markTypeRead(t); }, 1200);
+    return () => clearTimeout(id);
+  }, [pathname]);
 
   return (
     <nav className="flex flex-1 flex-col gap-1 overflow-y-auto px-3 py-4">
