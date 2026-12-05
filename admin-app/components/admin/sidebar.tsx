@@ -83,6 +83,7 @@ const NAV_GROUPS: { label: string | null; items: { href: string; label: string; 
   {
     label: "Classes",
     items: [
+      { href: "/overview", label: "At a glance", icon: LayoutDashboard },
       { href: "/classes/bookings", label: "Class requests", icon: ClipboardList },
       { href: "/classes/reviews", label: "Class reviews", icon: Star },
       { href: "/classes/catalogue", label: "Classes & packages", icon: GraduationCap },

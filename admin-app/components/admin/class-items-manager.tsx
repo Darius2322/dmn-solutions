@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Plus, Pencil, Eye, EyeOff, Trash2, X, Loader2 } from "lucide-react";
+import { uploadClassPhoto } from "@/lib/actions/admin/class-extras";
 import { saveClassItem, setClassItemActive, deleteClassItem, type ClassItemInput } from "@/lib/actions/admin/classes";
 
 type Item = {
@@ -24,6 +25,19 @@ export function ClassItemsManager({ items }: { items: Item[] }) {
   const [form, setForm] = useState<ClassItemInput | null>(null);
   const [error, setError] = useState("");
   const [isPending, startTransition] = useTransition();
+
+  function pickPhoto(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setError("");
+    const fd = new FormData();
+    fd.append("file", file);
+    startTransition(async () => {
+      const r = await uploadClassPhoto(fd);
+      if (!r.success) { setError(r.error); return; }
+      setForm((f) => (f ? { ...f, photo_url: r.url } : f));
+    });
+  }
 
   function edit(i: Item) {
     setError("");
@@ -148,6 +162,8 @@ export function ClassItemsManager({ items }: { items: Item[] }) {
               <div>
                 <label className={lbl}>Photo link (optional, https://...)</label>
                 <input value={form.photo_url} onChange={(e) => setForm({ ...form, photo_url: e.target.value })} className={field} />
+                <input type="file" accept="image/jpeg,image/png,image/webp" onChange={pickPhoto} className="mt-2 text-xs text-muted-foreground" />
+                {form.photo_url && <p className="mt-1 truncate text-[11px] text-muted-foreground">{form.photo_url}</p>}
               </div>
               <label className="flex items-center gap-2 text-sm text-foreground">
                 <input type="checkbox" checked={form.active} onChange={(e) => setForm({ ...form, active: e.target.checked })} className="h-4 w-4 accent-primary" />
