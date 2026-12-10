@@ -85,7 +85,7 @@ export default function HeroScene() {
     const pulsePos = new Float32Array(PULSES * 3);
     const pulseGeo = new BufferGeometry();
     pulseGeo.setAttribute("position", new Float32BufferAttribute(pulsePos, 3));
-    const pulseMat = new PointsMaterial({ size: 0.11, color: 0xd9894b, transparent: true, opacity: 0.95 });
+    const pulseMat = new PointsMaterial({ size: 0.11, color: 0xf2c230, transparent: true, opacity: 0.95 });
     group.add(new Points(pulseGeo, pulseMat));
 
     group.rotation.x = 0.35;
