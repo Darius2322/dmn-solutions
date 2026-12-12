@@ -1,50 +1,44 @@
 import Link from "next/link";
-import * as Icons from "lucide-react";
-import { ArrowRight } from "lucide-react";
 import { getActiveServices } from "@/lib/actions/services";
-
-function toPascalCase(str: string) {
-  return (str ?? "").replace(/(^\w|-\w)/g, (s) => s.replace("-", "").toUpperCase());
-}
+import { ServiceVisual } from "@/components/ui/service-visual";
 
 export async function ServicesPreview() {
   const services = await getActiveServices();
-  return (
-    <section className="mx-auto max-w-6xl px-6 py-20">
-      <div className="mx-auto max-w-2xl text-center">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">What we do</p>
-        <h2 className="mt-3 font-heading text-3xl font-semibold text-foreground sm:text-4xl">
-          Solutions that drive <span className="text-primary">real results</span>
-        </h2>
-        <p className="mt-3 text-sm text-muted-foreground">
-          From websites and systems to electrical work, CCTV, training and internet, everything you can request and track online.
-        </p>
-      </div>
-      {services.length === 0 ? (
-        <p className="mt-10 text-center text-sm text-muted-foreground">Services will appear here once added.</p>
-      ) : (
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {services.slice(0, 8).map((service: any) => {
-            const Icon = (Icons as any)[toPascalCase(service.icon)] ?? Icons.Wrench;
-            return (
-              <Link
-                key={service.id}
-                href={`/services/${service.slug}`}
-                className="group flex flex-col rounded-xl border border-border bg-surface p-5 transition-all hover:-translate-y-1 hover:border-primary/50 hover:shadow-lg"
-              >
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-                  <Icon className="h-5 w-5" aria-hidden />
-                </div>
-                <h3 className="mt-4 text-sm font-semibold text-foreground">{service.title}</h3>
-                <p className="mt-2 line-clamp-3 flex-1 text-xs leading-relaxed text-muted-foreground">{service.description}</p>
-                <ArrowRight className="mt-4 h-4 w-4 text-foreground transition-transform group-hover:translate-x-1" aria-hidden />
-              </Link>
-            );
-          })}
+
+  if (services.length === 0) {
+    return (
+      <section className="bg-surface-muted">
+        <div className="mx-auto max-w-6xl px-6 py-16">
+          <p className="text-sm text-muted-foreground">Services will appear here once added.</p>
         </div>
-      )}
-      <div className="mt-8 text-center">
-        <Link href="/services" className="text-sm font-medium text-primary hover:underline">View all services</Link>
+      </section>
+    );
+  }
+
+  return (
+    <section className="bg-surface-muted">
+      <div className="mx-auto max-w-6xl px-6 py-16">
+        <div className="mb-10 flex items-end justify-between">
+          <h2 className="font-heading text-2xl font-semibold text-foreground">Our services</h2>
+          <Link href="/services" className="text-sm font-medium text-primary hover:underline">
+            View all
+          </Link>
+        </div>
+        <div className="grid grid-cols-2 gap-x-5 gap-y-8 lg:grid-cols-4">
+          {services.slice(0, 4).map((service) => (
+            <Link key={service.id} href={`/services/${service.slug}`} className="group block">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-surface">
+                <ServiceVisual
+                  category={service.category}
+                  slug={service.slug}
+                  className="transition-transform duration-300 group-hover:scale-105"
+                />
+              </div>
+              <h3 className="mt-3 text-sm font-medium text-foreground group-hover:text-primary">{service.title}</h3>
+              <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">{service.description}</p>
+            </Link>
+          ))}
+        </div>
       </div>
     </section>
   );

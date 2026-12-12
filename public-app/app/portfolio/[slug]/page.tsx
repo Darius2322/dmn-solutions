@@ -48,7 +48,7 @@ export default async function ProjectPage({ params }: { params: { slug: string }
         </div>
       )}
       {live && (
-        <a href={live} target="_blank" rel="noreferrer" className="mt-8 inline-flex items-center gap-2 rounded-md bg-secondary px-5 py-2.5 text-sm font-semibold text-secondary-foreground hover:bg-secondary-hover">
+        <a href={live} target="_blank" rel="noreferrer" className="mt-8 inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary-hover">
           Visit the live site <ExternalLink className="h-4 w-4" aria-hidden />
         </a>
       )}

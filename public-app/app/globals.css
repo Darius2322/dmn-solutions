@@ -119,39 +119,3 @@ h1 {
 .animate-marquee:hover {
   animation-play-state: paused;
 }
-
-/* dmn-green-gold-theme */
-:root {
-  --background: 150 25% 97%;
-  --surface: 0 0% 100%;
-  --surface-muted: 150 22% 94%;
-  --border: 155 14% 88%;
-  --foreground: 160 45% 9%;
-  --muted-foreground: 160 8% 38%;
-  --primary: 158 72% 23%;
-  --primary-hover: 158 72% 18%;
-  --primary-foreground: 0 0% 100%;
-  --secondary: 43 92% 56%;
-  --secondary-hover: 43 92% 48%;
-  --secondary-foreground: 160 60% 8%;
-  --ink: 160 78% 8%;
-  --ink-foreground: 0 0% 100%;
-  --ink-muted-foreground: 155 14% 74%;
-}
-.dark {
-  --background: 160 50% 5%;
-  --surface: 160 36% 9%;
-  --surface-muted: 160 32% 12%;
-  --border: 160 22% 18%;
-  --foreground: 150 22% 95%;
-  --muted-foreground: 155 10% 66%;
-  --primary: 152 62% 40%;
-  --primary-hover: 152 62% 34%;
-  --primary-foreground: 0 0% 100%;
-  --secondary: 43 92% 58%;
-  --secondary-hover: 43 92% 50%;
-  --secondary-foreground: 160 60% 8%;
-  --ink: 160 70% 6%;
-  --ink-foreground: 0 0% 100%;
-  --ink-muted-foreground: 155 14% 72%;
-}

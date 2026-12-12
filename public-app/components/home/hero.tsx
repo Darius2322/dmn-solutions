@@ -1,46 +1,53 @@
 import Link from "next/link";
-import { ArrowRight, Wrench } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import { Hero3D } from "./hero-3d";
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden rounded-b-[2.5rem] bg-ink pb-32 pt-20 text-ink-foreground sm:pb-40 sm:pt-28">
-      <div
-        aria-hidden
-        className="absolute inset-0 opacity-[0.06]"
-        style={{
-          backgroundImage: "linear-gradient(currentColor 1px, transparent 1px), linear-gradient(90deg, currentColor 1px, transparent 1px)",
-          backgroundSize: "48px 48px",
-        }}
+    <section className="relative overflow-hidden bg-ink">
+      <Image
+        src="https://images.unsplash.com/photo-1531973576160-7125cd663d86?auto=format&fit=crop&w=2400&q=80"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover opacity-45"
       />
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-full opacity-50 sm:w-[55%] sm:opacity-100">
+      <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/60 to-ink/35" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-full opacity-40 sm:w-[52%] sm:opacity-100">
         <Hero3D />
       </div>
-      <div className="relative mx-auto max-w-6xl px-6">
-        <span className="inline-flex items-center rounded-full border border-secondary/40 px-3.5 py-1 text-[11px] font-medium uppercase tracking-[0.16em] text-secondary">
-          Technology &middot; Electrical &middot; Training
-        </span>
-        <h1 className="mt-6 max-w-2xl font-heading text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl">
-          Smarter solutions,
-          <br />
-          <span className="text-secondary">stronger businesses.</span>
+      <div className="relative mx-auto max-w-6xl px-6 py-24 sm:py-32">
+        <p className="text-xs font-medium uppercase tracking-[0.18em] text-ink-muted-foreground">
+          Nairobi &middot; Kisii &middot; Nyamira
+        </p>
+        <h1 className="mt-4 max-w-3xl font-heading text-4xl font-semibold leading-[1.1] tracking-tight text-ink-foreground sm:text-5xl">
+          Technology, electrical and training services you can rely on.
         </h1>
-        <p className="mt-6 max-w-xl text-base text-ink-muted-foreground sm:text-lg">
-          We build websites and business systems, install and maintain electrical and CCTV systems, teach computer skills and
-          connect homes online across Nairobi, Kisii and Nyamira.
+        <p className="mt-5 max-w-xl text-base text-ink-muted-foreground sm:text-lg">
+          Websites and business systems, licensed electrical installation, computer classes and internet services.
+          Request a service online and track it from start to finish.
         </p>
         <div className="mt-9 flex flex-wrap gap-3">
           <Link
             href="/services"
-            className="flex items-center gap-2 rounded-md bg-secondary px-6 py-3 text-sm font-semibold text-secondary-foreground transition-colors hover:bg-secondary-hover"
+            className="flex items-center gap-1.5 rounded-md bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover"
           >
-            Explore our services <ArrowRight className="h-4 w-4" aria-hidden />
+            Explore services
+            <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
-          <Link
-            href="/request-service"
-            className="flex items-center gap-2 rounded-md border border-white/30 px-6 py-3 text-sm font-medium text-ink-foreground transition-colors hover:bg-white/10"
+          <a
+            href="https://classes.dmnsolutions.co.ke"
+            className="rounded-md border border-white/30 px-6 py-3 text-sm font-medium text-ink-foreground transition-colors hover:bg-white/10"
           >
-            <Wrench className="h-4 w-4" aria-hidden /> Request a service
+            Computer classes
+          </a>
+          <Link
+            href="/contact"
+            className="rounded-md px-4 py-3 text-sm font-medium text-ink-foreground underline-offset-4 hover:underline"
+          >
+            Get in touch
           </Link>
         </div>
       </div>
